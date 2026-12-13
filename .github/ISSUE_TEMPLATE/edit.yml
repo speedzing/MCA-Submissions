@@ -1,0 +1,176 @@
+name: Edit a title
+description: Correct or add details for a title that's already in the Minecraft Content Alumni database.
+title: "[Edit] "
+labels: ["edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Opened from the **Edit** button, this form is filled in with what's stored now; change what you need and press **Create**.
+        The edit is applied automatically within a minute or two and this issue gets a reply listing what changed.
+
+        - Leave a field **empty** to keep it as it is.
+        - Type a single **-** to clear a field.
+        - List fields (people, cast, links, gallery) are replaced by what's in the box, so delete a line to remove it.
+  - type: input
+    id: imdb
+    attributes:
+      label: IMDb link
+      placeholder: https://www.imdb.com/title/tt48403578/
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Title
+  - type: input
+    id: original_title
+    attributes:
+      label: Original title
+  - type: textarea
+    id: synopsis
+    attributes:
+      label: Synopsis
+  - type: input
+    id: type
+    attributes:
+      label: Type
+      description: For example Movie, Short, TV Series, TV Mini Series, Video.
+  - type: input
+    id: year
+    attributes:
+      label: Year
+  - type: input
+    id: end_year
+    attributes:
+      label: End year
+      description: Series only.
+  - type: input
+    id: release_date
+    attributes:
+      label: Release date
+      placeholder: 2026-10-02
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime (minutes)
+  - type: input
+    id: certificate
+    attributes:
+      label: Certificate
+      description: For example Not rated, PG, 13+.
+  - type: input
+    id: genres
+    attributes:
+      label: Genres
+      description: "Comma-separated, from: Action, Adventure, Animation, Biography, Comedy, Crime, Documentary, Drama, Family, Fantasy, History, Horror, Music, Musical, Mystery, Romance, Sci-Fi, Sport, Thriller, War, Western."
+  - type: input
+    id: medium
+    attributes:
+      label: Medium
+      description: "How it was made. Comma-separated, from: In-game, Replay Mod, Blender, BBS, Mine-imator, Live action + Minecraft, Other."
+  - type: textarea
+    id: directors
+    attributes:
+      label: Directors
+      description: One name per line.
+  - type: textarea
+    id: writers
+    attributes:
+      label: Writers
+      description: One name per line.
+  - type: textarea
+    id: creators
+    attributes:
+      label: Creators
+      description: One name per line.
+  - type: textarea
+    id: studios
+    attributes:
+      label: Studios
+      description: One name per line.
+  - type: textarea
+    id: stars
+    attributes:
+      label: Stars
+      description: One name per line.
+  - type: textarea
+    id: cast
+    attributes:
+      label: Cast
+      description: "One person per line: Name — Character / Other character — as Credited name (the last part is optional)"
+  - type: textarea
+    id: crew
+    attributes:
+      label: Crew
+      description: "One person per line: Name — Job"
+  - type: input
+    id: countries
+    attributes:
+      label: Countries
+      description: Comma-separated.
+  - type: input
+    id: languages
+    attributes:
+      label: Languages
+      description: Comma-separated.
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: "One per line. Full film, episodes, trailers, behind-the-scenes, soundtrack, channels, official websites. Optionally add details after the address: URL | type | label | channel | official (type is one of film, video, trailer, teaser, extra, soundtrack, playlist, channel, website)."
+  - type: textarea
+    id: dismissed
+    attributes:
+      label: Dismissed link suggestions
+      description: Suggested links that aren't right for this title, one per line. They're removed from the suggestions.
+  - type: input
+    id: trailer
+    attributes:
+      label: Trailer
+      description: A YouTube link to the trailer the site plays.
+  - type: textarea
+    id: poster
+    attributes:
+      label: New poster
+      description: Drag a JPEG, PNG or WebP image here to replace the current poster.
+  - type: textarea
+    id: gallery
+    attributes:
+      label: Gallery
+      description: Current images are listed one per line; delete a line to remove one, or drag new images in to add them.
+  - type: textarea
+    id: stills
+    attributes:
+      label: Banner stills
+      description: "16:9 images the homepage cycles through, first one first (the cover). Current ones are listed one per line: reorder or delete lines, or drag new images in."
+  - type: textarea
+    id: keywords
+    attributes:
+      label: Keywords
+      description: Comma-separated.
+  - type: textarea
+    id: trivia
+    attributes:
+      label: Trivia
+      description: One fact per line.
+  - type: textarea
+    id: akas
+    attributes:
+      label: Also known as
+      description: One title per line.
+  - type: textarea
+    id: filming_locations
+    attributes:
+      label: Filming locations
+      description: One per line (servers, maps or worlds count).
+  - type: input
+    id: awards
+    attributes:
+      label: Awards
+      placeholder: 1 win, 2 nominations
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for the edit
+      description: Optional, for example a source for the change.

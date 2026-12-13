@@ -1,0 +1,80 @@
+name: Import from IMDb
+
+# Runs the importer from the (private) site repo against issues opened here.
+# Issue text never goes into a run: line: the scripts read it from the event file themselves.
+on:
+  issues:
+    types: [opened]
+  schedule:
+    # IMDb refreshes its datasets around 00:45 UTC; retry waiting submissions after that.
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      imdb:
+        description: IMDb links or IDs to import (any separator)
+        required: true
+      find_links:
+        description: Also search YouTube for official videos (works for titles already listed)
+        type: boolean
+        default: false
+      dry_run:
+        description: Look up only, don't save
+        type: boolean
+        default: false
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: title-database
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: >-
+      github.repository == 'speedzing/MCA-Submissions' && (
+      github.event_name != 'issues' ||
+      contains(github.event.issue.labels.*.name, 'submission') ||
+      startsWith(github.event.issue.title, '[Submission]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site repo
+        uses: actions/checkout@v4
+        with:
+          repository: speedzing/Minecraft-Content-Alumni
+          token: ${{ secrets.SITE_REPO_TOKEN }}
+          path: site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import titles
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMDB_INPUT: ${{ inputs.imdb }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          FIND_LINKS: ${{ github.event_name == 'workflow_dispatch' && inputs.find_links }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/import-imdb.mjs
+
+      - name: Commit to the site repo
+        working-directory: site
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          git add database
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import titles from IMDb ($EVENT_NAME)"
+          git push
+
+      - name: Reply on submissions
+        if: github.event_name != 'workflow_dispatch'
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/reply.mjs

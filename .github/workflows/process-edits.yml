@@ -1,0 +1,56 @@
+name: Apply title edits
+
+# Runs the edit processor from the (private) site repo against issues opened here.
+# Issue text never goes into a run: line: the script reads it from the event file itself.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: title-database
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    if: >-
+      github.repository == 'speedzing/MCA-Submissions' && (
+      contains(github.event.issue.labels.*.name, 'edit') ||
+      startsWith(github.event.issue.title, '[Edit]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site repo
+        uses: actions/checkout@v4
+        with:
+          repository: speedzing/Minecraft-Content-Alumni
+          token: ${{ secrets.SITE_REPO_TOKEN }}
+          path: site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply edit
+        working-directory: site
+        run: node scripts/apply-edit.mjs
+
+      - name: Commit to the site repo
+        working-directory: site
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git add database
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply edit #$ISSUE_NUMBER (MCA-Submissions)"
+          git push
+
+      - name: Reply on edit
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/reply.mjs

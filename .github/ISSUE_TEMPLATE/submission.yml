@@ -1,0 +1,92 @@
+name: Title submission
+description: Submit IMDb links to add to the Minecraft Content Alumni pre-launch database.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste one IMDb title link per line (up to 10). Titles are added automatically from IMDb's
+        daily data within a few minutes, and this issue gets a reply when it's done. Brand-new IMDb
+        pages can take a day or two to appear in that data; they're retried every day.
+
+        **What gets in:** productions with a storyline, with at least 1,000 views. No challenges
+        (100 days, One Block…), let's plays or hang-out videos. SMPs count when they tell a story.
+  - type: textarea
+    id: imdb
+    attributes:
+      label: IMDb links
+      placeholder: https://www.imdb.com/title/tt48403578/
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: YouTube and official links
+      description: >-
+        Optional, single-title submissions only. One per line: the full film or episodes, trailers,
+        teasers, behind-the-scenes, soundtrack playlists, the creator's channel, official websites.
+        Works for titles already in the database too.
+      placeholder: https://www.youtube.com/watch?v=...
+  - type: dropdown
+    id: genres
+    attributes:
+      label: Genres
+      description: Optional, single-title submissions only. IMDb's genres are added too.
+      multiple: true
+      options:
+        - Action
+        - Adventure
+        - Animation
+        - Biography
+        - Comedy
+        - Crime
+        - Documentary
+        - Drama
+        - Family
+        - Fantasy
+        - History
+        - Horror
+        - Music
+        - Musical
+        - Mystery
+        - Romance
+        - Sci-Fi
+        - Sport
+        - Thriller
+        - War
+        - Western
+  - type: dropdown
+    id: medium
+    attributes:
+      label: Medium
+      description: Optional, single-title submissions only. How it was made.
+      multiple: true
+      options:
+        - In-game
+        - Replay Mod
+        - Blender
+        - BBS
+        - Mine-imator
+        - Live action + Minecraft
+        - Other
+  - type: textarea
+    id: poster
+    attributes:
+      label: Poster
+      description: Optional, single-title submissions only. Drag a JPEG, PNG or WebP poster in here (IMDb's data doesn't include posters).
+  - type: textarea
+    id: synopsis
+    attributes:
+      label: Synopsis
+      description: Single-title submissions only. A short description of the production, at least 80 characters. Without one, the title is added but marked for review until someone writes it.
+  - type: checkboxes
+    id: eligibility
+    attributes:
+      label: Eligibility
+      description: Every title in this submission has to meet both.
+      options:
+        - label: It tells a story. It isn't a challenge (100 days, One Block…), a let's play or a hang-out video.
+          required: true
+        - label: It has at least 1,000 views.
+          required: true
