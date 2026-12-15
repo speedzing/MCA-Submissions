@@ -4,7 +4,7 @@ name: Import from IMDb
 # Issue text never goes into a run: line: the scripts read it from the event file themselves.
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
   schedule:
     # IMDb refreshes its datasets around 00:45 UTC; retry waiting submissions after that.
     - cron: "30 3 * * *"
@@ -31,12 +31,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  hold:
+    if: >-
+      github.repository == 'speedzing/MCA-Submissions' && github.event_name == 'issues' && github.event.action == 'opened' &&
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "Thanks. This is added once somebody on the MCA team approves it."
+
   import:
+    # From the team: at once. From anyone else: once somebody on the team adds the "approved" label.
     if: >-
       github.repository == 'speedzing/MCA-Submissions' && (
       github.event_name != 'issues' ||
-      contains(github.event.issue.labels.*.name, 'submission') ||
-      startsWith(github.event.issue.title, '[Submission]'))
+      (github.event.action == 'opened' && startsWith(github.event.issue.title, '[Submission]') &&
+        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'approved'))
     runs-on: ubuntu-latest
     steps:
       - name: Check out the site repo
